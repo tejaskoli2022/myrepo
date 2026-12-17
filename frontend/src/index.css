@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --cf-navy: #0f2747;
+  --cf-blue: #2563eb;
+  --cf-teal: #0d9488;
+  --cf-bg: #f5f7fb;
+  --cf-surface: #ffffff;
+  --cf-surface-subtle: #f8fafc;
+  --cf-text: #0f172a;
+  --cf-text-muted: #64748b;
+  --cf-border: #e2e8f0;
+  --cf-success: #16a34a;
+  --cf-warning: #d97706;
+  --cf-danger: #dc2626;
+}
+
+.dark {
+  --cf-navy: #1e3a5f;
+  --cf-blue: #3b82f6;
+  --cf-teal: #14b8a6;
+  --cf-bg: #0b1120;
+  --cf-surface: #111827;
+  --cf-surface-subtle: #1e293b;
+  --cf-text: #f8fafc;
+  --cf-text-muted: #94a3b8;
+  --cf-border: #1e293b;
+  --cf-success: #22c55e;
+  --cf-warning: #f59e0b;
+  --cf-danger: #ef4444;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--cf-bg);
+    color: var(--cf-text);
+  }
+
+  body {
+    background-color: var(--cf-bg);
+    color: var(--cf-text);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .mono-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--cf-blue);
+    outline-offset: 2px;
+  }
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

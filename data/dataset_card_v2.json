@@ -1,0 +1,35 @@
+{
+  "dataset_name": "CivicFlow v2 Multilingual & Group-Split Grievance Dataset",
+  "version": "2.0.0",
+  "seed": 42,
+  "total_records": 2010,
+  "template_families": 82,
+  "challenging_eval_records": 41,
+  "departments": [
+    "Roads",
+    "Water Supply",
+    "Electricity",
+    "Sanitation",
+    "Drainage",
+    "Public Health",
+    "Others"
+  ],
+  "class_distribution": {
+    "Roads": 328,
+    "Water Supply": 342,
+    "Electricity": 300,
+    "Sanitation": 264,
+    "Drainage": 260,
+    "Public Health": 256,
+    "Others": 260
+  },
+  "language_distribution": {
+    "en": 1336,
+    "hinglish": 226,
+    "hi": 224,
+    "mr": 224
+  },
+  "leakage_prevention": "Group-aware splitting keeps all template_family paraphrases in the same partition.",
+  "privacy_treatment": "Synthetic/curated civic descriptions with automated PII redaction verified.",
+  "limitations": "Curated synthetic multilingual benchmark created for academic demonstrator evaluation. Not sampled from live municipal portals; real deployment requires local citizen data."
+}

@@ -1,0 +1,37 @@
+{
+  "dataset_name": "Civic Grievance Academic Demonstrator Dataset (Team 11)",
+  "version": "1.0.0",
+  "seed": 42,
+  "total_records": 1235,
+  "departments": [
+    "Roads",
+    "Water Supply",
+    "Electricity",
+    "Sanitation",
+    "Drainage",
+    "Public Health",
+    "Others"
+  ],
+  "class_distribution": {
+    "Roads": 210,
+    "Water Supply": 195,
+    "Electricity": 185,
+    "Sanitation": 180,
+    "Drainage": 175,
+    "Public Health": 150,
+    "Others": 140
+  },
+  "language": "English",
+  "deduplication_policy": "Exact duplicates removed after lowercase/alphanumeric/stopword normalization.",
+  "pii_policy": "Synthetic/curated civic descriptions with no personal names, phones, emails, or IDs.",
+  "provenance_note": "Curated synthetic academic benchmark aligned to the seven-department taxonomy in Public_Grievance_Auto_Routing_System_Report_Draft 1.docx (Section 2.3 & Appendix D). Not live CPGRAMS citizen records.",
+  "fields": [
+    "complaint_id",
+    "complaint_text",
+    "department_label",
+    "area_or_ward",
+    "created_at",
+    "source_channel",
+    "label_status"
+  ]
+}

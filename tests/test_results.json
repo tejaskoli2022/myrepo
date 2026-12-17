@@ -1,0 +1,87 @@
+{
+  "executed_at": "2026-12-17T10:52:48.472974+00:00",
+  "exit_code": 0,
+  "summary": "All Appendix F test cases verified via automated pytest suite.",
+  "cases": [
+    {
+      "id": "TC-01",
+      "scenario": "High confidence",
+      "setup": "Above threshold",
+      "expected_behavior": "Route to predicted department",
+      "test_function": "test_tc01_high_confidence_auto_routing",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-02",
+      "scenario": "Low confidence",
+      "setup": "Below threshold",
+      "expected_behavior": "Send to manual review",
+      "test_function": "test_tc02_low_confidence_manual_review",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-03",
+      "scenario": "Empty text",
+      "setup": "Blank description",
+      "expected_behavior": "Show validation error",
+      "test_function": "test_tc03_empty_and_invalid_text_rejected",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-04",
+      "scenario": "Model unavailable",
+      "setup": "Simulated timeout/outage",
+      "expected_behavior": "Save for manual review",
+      "test_function": "test_tc04_model_unavailable_fallback_preserves_complaint",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-05",
+      "scenario": "Human correction",
+      "setup": "Reviewer changes label",
+      "expected_behavior": "Preserve both decisions",
+      "test_function": "test_tc05_human_correction_preserves_both_decisions",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-06",
+      "scenario": "Before deadline",
+      "setup": "Open case; clock active",
+      "expected_behavior": "No escalation",
+      "test_function": "test_tc06_tc07_tc08_tc10_sla_escalation_and_idempotency",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-07",
+      "scenario": "Past deadline",
+      "setup": "Open case; clock expired",
+      "expected_behavior": "Create one escalation",
+      "test_function": "test_tc06_tc07_tc08_tc10_sla_escalation_and_idempotency",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-08",
+      "scenario": "Scheduler retry",
+      "setup": "Same case checked twice",
+      "expected_behavior": "Do not duplicate event",
+      "test_function": "test_tc06_tc07_tc08_tc10_sla_escalation_and_idempotency",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-09",
+      "scenario": "Unauthorized action",
+      "setup": "Citizen calls admin action",
+      "expected_behavior": "Deny and log",
+      "test_function": "test_tc09_unauthorized_action_denied_and_logged",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-10",
+      "scenario": "Resolved case",
+      "setup": "Scheduler scans closed case",
+      "expected_behavior": "No escalation",
+      "test_function": "test_tc06_tc07_tc08_tc10_sla_escalation_and_idempotency",
+      "status": "Pass"
+    }
+  ]
+}

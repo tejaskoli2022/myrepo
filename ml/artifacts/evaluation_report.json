@@ -1,0 +1,554 @@
+{
+  "model_version": "grievance-tfidf-v1.0.0",
+  "generated_at": "2026-12-17T10:00:47.724499+00:00",
+  "random_seed": 42,
+  "software_versions": {
+    "scikit_learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  },
+  "dataset_summary": {
+    "total_records": 1235,
+    "train_count": 864,
+    "validation_count": 185,
+    "test_count": 186,
+    "split_ratio": "70% Train / 15% Validation / 15% Test (Stratified)",
+    "departments": [
+      "Roads",
+      "Water Supply",
+      "Electricity",
+      "Sanitation",
+      "Drainage",
+      "Public Health",
+      "Others"
+    ],
+    "class_distribution": {
+      "Roads": 210,
+      "Water Supply": 195,
+      "Electricity": 185,
+      "Sanitation": 180,
+      "Drainage": 175,
+      "Public Health": 150,
+      "Others": 140
+    },
+    "provenance_note": "Curated synthetic academic benchmark aligned to the seven-department taxonomy in Public_Grievance_Auto_Routing_System_Report_Draft 1.docx (Section 2.3 & Appendix D). Not live CPGRAMS citizen records."
+  },
+  "selected_model": {
+    "name": "TF-IDF + Calibrated Linear SVM",
+    "calibration_note": "5-fold sigmoid Platt scaling via CalibratedClassifierCV",
+    "selected_threshold": 0.65,
+    "threshold_selection_policy": "Lowest threshold achieving validation selective risk <= 1.0% while maintaining >= 80% automatic routing coverage.",
+    "selected_test_operating_point": {
+      "threshold": 0.65,
+      "total_evaluated": 186,
+      "auto_routed_count": 181,
+      "manual_review_count": 5,
+      "coverage": 0.9731,
+      "review_share": 0.0269,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    }
+  },
+  "model_comparison": [
+    {
+      "model_name": "Majority-Label Baseline",
+      "is_selected": false,
+      "validation_macro_f1": 0.041,
+      "validation_accuracy": 0.1676,
+      "test_accuracy": 0.172,
+      "test_macro_precision": 0.0246,
+      "test_macro_recall": 0.1429,
+      "test_macro_f1": 0.0419,
+      "test_weighted_f1": 0.0505,
+      "test_log_loss": 29.8426,
+      "test_support": 186
+    },
+    {
+      "model_name": "TF-IDF + Multinomial Naive Bayes",
+      "is_selected": false,
+      "validation_macro_f1": 0.9841,
+      "validation_accuracy": 0.9838,
+      "test_accuracy": 0.9946,
+      "test_macro_precision": 0.9949,
+      "test_macro_recall": 0.9935,
+      "test_macro_f1": 0.9941,
+      "test_weighted_f1": 0.9946,
+      "test_log_loss": 0.1057,
+      "test_support": 186
+    },
+    {
+      "model_name": "TF-IDF + Logistic Regression",
+      "is_selected": false,
+      "validation_macro_f1": 0.9841,
+      "validation_accuracy": 0.9838,
+      "test_accuracy": 0.9946,
+      "test_macro_precision": 0.9949,
+      "test_macro_recall": 0.9935,
+      "test_macro_f1": 0.9941,
+      "test_weighted_f1": 0.9946,
+      "test_log_loss": 0.2905,
+      "test_support": 186
+    },
+    {
+      "model_name": "TF-IDF + Calibrated Linear SVM",
+      "is_selected": true,
+      "validation_macro_f1": 0.9841,
+      "validation_accuracy": 0.9838,
+      "test_accuracy": 0.9892,
+      "test_macro_precision": 0.9894,
+      "test_macro_recall": 0.9882,
+      "test_macro_f1": 0.9887,
+      "test_weighted_f1": 0.9892,
+      "test_log_loss": 0.0822,
+      "test_support": 186
+    }
+  ],
+  "selected_model_per_department": [
+    {
+      "department": "Roads",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 32
+    },
+    {
+      "department": "Water Supply",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 30
+    },
+    {
+      "department": "Electricity",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 28
+    },
+    {
+      "department": "Sanitation",
+      "precision": 0.963,
+      "recall": 0.963,
+      "f1": 0.963,
+      "support": 27
+    },
+    {
+      "department": "Drainage",
+      "precision": 0.963,
+      "recall": 1.0,
+      "f1": 0.9811,
+      "support": 26
+    },
+    {
+      "department": "Public Health",
+      "precision": 1.0,
+      "recall": 0.9545,
+      "f1": 0.9767,
+      "support": 22
+    },
+    {
+      "department": "Others",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 21
+    }
+  ],
+  "selected_model_confusion_matrix": {
+    "labels": [
+      "Roads",
+      "Water Supply",
+      "Electricity",
+      "Sanitation",
+      "Drainage",
+      "Public Health",
+      "Others"
+    ],
+    "matrix": [
+      [
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        30,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        28,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        26,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        26,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        21,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        21
+      ]
+    ]
+  },
+  "validation_threshold_sweep": [
+    {
+      "threshold": 0.4,
+      "total_evaluated": 185,
+      "auto_routed_count": 185,
+      "manual_review_count": 0,
+      "coverage": 1.0,
+      "review_share": 0.0,
+      "auto_routed_errors": 3,
+      "selective_risk": 0.0162,
+      "auto_accuracy": 0.9838
+    },
+    {
+      "threshold": 0.45,
+      "total_evaluated": 185,
+      "auto_routed_count": 185,
+      "manual_review_count": 0,
+      "coverage": 1.0,
+      "review_share": 0.0,
+      "auto_routed_errors": 3,
+      "selective_risk": 0.0162,
+      "auto_accuracy": 0.9838
+    },
+    {
+      "threshold": 0.5,
+      "total_evaluated": 185,
+      "auto_routed_count": 185,
+      "manual_review_count": 0,
+      "coverage": 1.0,
+      "review_share": 0.0,
+      "auto_routed_errors": 3,
+      "selective_risk": 0.0162,
+      "auto_accuracy": 0.9838
+    },
+    {
+      "threshold": 0.55,
+      "total_evaluated": 185,
+      "auto_routed_count": 185,
+      "manual_review_count": 0,
+      "coverage": 1.0,
+      "review_share": 0.0,
+      "auto_routed_errors": 3,
+      "selective_risk": 0.0162,
+      "auto_accuracy": 0.9838
+    },
+    {
+      "threshold": 0.6,
+      "total_evaluated": 185,
+      "auto_routed_count": 185,
+      "manual_review_count": 0,
+      "coverage": 1.0,
+      "review_share": 0.0,
+      "auto_routed_errors": 3,
+      "selective_risk": 0.0162,
+      "auto_accuracy": 0.9838
+    },
+    {
+      "threshold": 0.65,
+      "total_evaluated": 185,
+      "auto_routed_count": 183,
+      "manual_review_count": 2,
+      "coverage": 0.9892,
+      "review_share": 0.0108,
+      "auto_routed_errors": 1,
+      "selective_risk": 0.0055,
+      "auto_accuracy": 0.9945
+    },
+    {
+      "threshold": 0.7,
+      "total_evaluated": 185,
+      "auto_routed_count": 183,
+      "manual_review_count": 2,
+      "coverage": 0.9892,
+      "review_share": 0.0108,
+      "auto_routed_errors": 1,
+      "selective_risk": 0.0055,
+      "auto_accuracy": 0.9945
+    },
+    {
+      "threshold": 0.75,
+      "total_evaluated": 185,
+      "auto_routed_count": 183,
+      "manual_review_count": 2,
+      "coverage": 0.9892,
+      "review_share": 0.0108,
+      "auto_routed_errors": 1,
+      "selective_risk": 0.0055,
+      "auto_accuracy": 0.9945
+    },
+    {
+      "threshold": 0.8,
+      "total_evaluated": 185,
+      "auto_routed_count": 181,
+      "manual_review_count": 4,
+      "coverage": 0.9784,
+      "review_share": 0.0216,
+      "auto_routed_errors": 1,
+      "selective_risk": 0.0055,
+      "auto_accuracy": 0.9945
+    },
+    {
+      "threshold": 0.85,
+      "total_evaluated": 185,
+      "auto_routed_count": 179,
+      "manual_review_count": 6,
+      "coverage": 0.9676,
+      "review_share": 0.0324,
+      "auto_routed_errors": 1,
+      "selective_risk": 0.0056,
+      "auto_accuracy": 0.9944
+    }
+  ],
+  "test_threshold_sweep": [
+    {
+      "threshold": 0.4,
+      "total_evaluated": 186,
+      "auto_routed_count": 185,
+      "manual_review_count": 1,
+      "coverage": 0.9946,
+      "review_share": 0.0054,
+      "auto_routed_errors": 1,
+      "selective_risk": 0.0054,
+      "auto_accuracy": 0.9946
+    },
+    {
+      "threshold": 0.45,
+      "total_evaluated": 186,
+      "auto_routed_count": 185,
+      "manual_review_count": 1,
+      "coverage": 0.9946,
+      "review_share": 0.0054,
+      "auto_routed_errors": 1,
+      "selective_risk": 0.0054,
+      "auto_accuracy": 0.9946
+    },
+    {
+      "threshold": 0.5,
+      "total_evaluated": 186,
+      "auto_routed_count": 184,
+      "manual_review_count": 2,
+      "coverage": 0.9892,
+      "review_share": 0.0108,
+      "auto_routed_errors": 1,
+      "selective_risk": 0.0054,
+      "auto_accuracy": 0.9946
+    },
+    {
+      "threshold": 0.55,
+      "total_evaluated": 186,
+      "auto_routed_count": 181,
+      "manual_review_count": 5,
+      "coverage": 0.9731,
+      "review_share": 0.0269,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.6,
+      "total_evaluated": 186,
+      "auto_routed_count": 181,
+      "manual_review_count": 5,
+      "coverage": 0.9731,
+      "review_share": 0.0269,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.65,
+      "total_evaluated": 186,
+      "auto_routed_count": 181,
+      "manual_review_count": 5,
+      "coverage": 0.9731,
+      "review_share": 0.0269,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.7,
+      "total_evaluated": 186,
+      "auto_routed_count": 180,
+      "manual_review_count": 6,
+      "coverage": 0.9677,
+      "review_share": 0.0323,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.75,
+      "total_evaluated": 186,
+      "auto_routed_count": 179,
+      "manual_review_count": 7,
+      "coverage": 0.9624,
+      "review_share": 0.0376,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.8,
+      "total_evaluated": 186,
+      "auto_routed_count": 179,
+      "manual_review_count": 7,
+      "coverage": 0.9624,
+      "review_share": 0.0376,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.85,
+      "total_evaluated": 186,
+      "auto_routed_count": 179,
+      "manual_review_count": 7,
+      "coverage": 0.9624,
+      "review_share": 0.0376,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    }
+  ],
+  "sample_heldout_cases": {
+    "low_confidence_review": [
+      {
+        "complaint_id": "DATA-0045",
+        "complaint_text": "Rotting trash pile outside the clinic gate needs urgent removal.",
+        "true_department": "Public Health",
+        "predicted_department": "Sanitation",
+        "confidence": 0.3732,
+        "routed_to": "Manual Review",
+        "correct_prediction": false
+      },
+      {
+        "complaint_id": "DATA-0042",
+        "complaint_text": "Waterlogging after showers damaged the tar surface and blocked traffic.",
+        "true_department": "Roads",
+        "predicted_department": "Roads",
+        "confidence": 0.4553,
+        "routed_to": "Manual Review",
+        "correct_prediction": true
+      },
+      {
+        "complaint_id": "DATA-0018",
+        "complaint_text": "Public washroom near the bus stand has no cleaning and smells awful.",
+        "true_department": "Sanitation",
+        "predicted_department": "Sanitation",
+        "confidence": 0.5134,
+        "routed_to": "Manual Review",
+        "correct_prediction": true
+      },
+      {
+        "complaint_id": "DATA-0039",
+        "complaint_text": "Overflowing corner bin and choked drain create terrible smell in the lane.",
+        "true_department": "Sanitation",
+        "predicted_department": "Drainage",
+        "confidence": 0.5142,
+        "routed_to": "Manual Review",
+        "correct_prediction": false
+      },
+      {
+        "complaint_id": "DATA-0062",
+        "complaint_text": "Mosquito breeding in the flooded construction pit near block B.",
+        "true_department": "Public Health",
+        "predicted_department": "Public Health",
+        "confidence": 0.5328,
+        "routed_to": "Manual Review",
+        "correct_prediction": true
+      }
+    ],
+    "high_confidence_auto_routed": [
+      {
+        "complaint_id": "DATA-0237",
+        "complaint_text": "Road divider railings are bent and jutting into the lane outside the railway underpass.",
+        "true_department": "Roads",
+        "predicted_department": "Roads",
+        "confidence": 0.9623,
+        "routed_to": "Roads",
+        "correct_prediction": true
+      },
+      {
+        "complaint_id": "DATA-0376",
+        "complaint_text": "Overhead water tank supply schedule has been erratic at Ambedkar Nagar crossroad without any prior notice.",
+        "true_department": "Water Supply",
+        "predicted_department": "Water Supply",
+        "confidence": 0.9569,
+        "routed_to": "Water Supply",
+        "correct_prediction": true
+      },
+      {
+        "complaint_id": "DATA-0760",
+        "complaint_text": "Please look into this: Broken compactor bin in front of the community market attracts stray cattle and scatters garbage across the lane.",
+        "true_department": "Sanitation",
+        "predicted_department": "Sanitation",
+        "confidence": 0.9555,
+        "routed_to": "Sanitation",
+        "correct_prediction": true
+      },
+      {
+        "complaint_id": "DATA-0309",
+        "complaint_text": "Public drinking water standpost at Ambedkar Nagar crossroad has a broken tap and no flow for over a week now. Several households in this stretch are affected.",
+        "true_department": "Water Supply",
+        "predicted_department": "Water Supply",
+        "confidence": 0.9554,
+        "routed_to": "Water Supply",
+        "correct_prediction": true
+      },
+      {
+        "complaint_id": "DATA-0871",
+        "complaint_text": "The open roadside nullah outside the college main entrance is choked with silt and plastic, causing waterlogging every evening this month.",
+        "true_department": "Drainage",
+        "predicted_department": "Drainage",
+        "confidence": 0.9549,
+        "routed_to": "Drainage",
+        "correct_prediction": true
+      }
+    ]
+  }
+}

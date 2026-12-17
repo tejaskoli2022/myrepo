@@ -1,0 +1,42 @@
+eval_id,complaint_text,department_label,challenge_category,detected_language
+CHAL-001,Deep pothol on main rode near skool gate causing bikes to slip.,Roads,spelling_mistakes,en
+CHAL-002,No drinking watre in our tap since thre days in Sector 5.,Water Supply,spelling_mistakes,en
+CHAL-003,Elctricity pole light not wrking and sparkng at night.,Electricity,spelling_mistakes,en
+CHAL-004,Garbge bin is overflwing and no safai van came.,Sanitation,spelling_mistakes,en
+CHAL-005,Blocked dranage line overflowing onto street near market.,Drainage,spelling_mistakes,en
+CHAL-006,No fever medcine at primary helth clinic.,Public Health,spelling_mistakes,en
+CHAL-007,No water today.,Water Supply,short_complaint,en
+CHAL-008,Dark street.,Electricity,short_complaint,en
+CHAL-009,Open manhole.,Drainage,short_complaint,en
+CHAL-010,Garbage piled.,Sanitation,short_complaint,en
+CHAL-011,Broken road.,Roads,short_complaint,en
+CHAL-012,Water is not coming even after pipeline repair.,Water Supply,negation,en
+CHAL-013,Streetlights do not turn on after sunset.,Electricity,negation,en
+CHAL-014,Waste truck has never visited our lane this week.,Sanitation,negation,en
+CHAL-015,Dirty stagnant water near the broken corner breeds mosquitoes.,Drainage,ambiguous,en
+CHAL-016,Foul smell and rotting waste outside the neighborhood dispensary.,Public Health,ambiguous,en
+CHAL-017,Water leaking from roadside joint ruined the tar surface.,Water Supply,ambiguous,en
+CHAL-018,Streetlight outage near the flooded culvert makes crossing unsafe.,Electricity,ambiguous,en
+CHAL-019,Streetlight is broken and sewage water is overflowing onto the road.,Drainage,multi_issue,en
+CHAL-020,Potholes on the lane and garbage bin has not been emptied.,Roads,multi_issue,en
+CHAL-021,हमारे इलाके में तीन दिन से पानी नहीं आ रहा है।,Water Supply,hindi,hi
+CHAL-022,सड़क पर बड़ा गड्ढा हो गया है और गाड़ी फिसल रही है।,Roads,hindi,hi
+CHAL-023,गली की स्ट्रीटलाइट बंद है और रात में अंधेरा रहता है।,Electricity,hindi,hi
+CHAL-024,नाली जाम होने से गंदा पानी घर के सामने भर गया है।,Drainage,hindi,hi
+CHAL-025,हमारे क्षेत्र में कचरा कई दिनों से नहीं उठाया गया है।,Sanitation,hindi,hi
+CHAL-026,स्वास्थ्य केंद्र में बुखार की दवा खत्म हो गई है।,Public Health,hindi,hi
+CHAL-027,आमच्या परिसरात कचरा उचलला जात नाही.,Sanitation,marathi,mr
+CHAL-028,रस्त्यावर मोठा खड्डा पडला असून अपघात होत आहेत.,Roads,marathi,mr
+CHAL-029,दोन दिवसांपासून आमच्या नळाला पाणी येत नाही.,Water Supply,marathi,mr
+CHAL-030,गटार तुंबल्यामुळे सांडपाणी रस्त्यावर वाहत आहे.,Drainage,marathi,mr
+CHAL-031,विजेचा खांब आणि दिवा रात्री बंद असतो.,Electricity,marathi,mr
+CHAL-032,दवाखान्यात तापाची औषधे उपलब्ध नाहीत.,Public Health,marathi,hi
+CHAL-033,Kal se hamare area mein paani nahi aa raha hai.,Water Supply,hinglish,hinglish
+CHAL-034,Gali ki sadak par bada khadda hai aur baarish mein paani bharta hai.,Roads,hinglish,hinglish
+CHAL-035,Bijli ka transformer spark kar raha hai aur light gayi hai.,Electricity,hinglish,hinglish
+CHAL-036,Naali block hai aur gatar ka paani road par aa raha hai.,Drainage,hinglish,hinglish
+CHAL-037,Kachra gaadi char din se nahi aayi hamare block mein.,Sanitation,hinglish,hinglish
+CHAL-038,Clinic mein dawai nahi hai aur machhar bahut badh gaye hain.,Public Health,hinglish,hinglish
+CHAL-039,Need guidance on municipal property tax receipt download.,Others,out_of_domain,en
+CHAL-040,Late night loudspeaker noise near wedding hall after 11 pm.,Others,informal_others,en
+CHAL-041,Need help with something urgent near my building.,Others,incomplete_info,en

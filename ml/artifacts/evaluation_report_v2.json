@@ -1,0 +1,3883 @@
+{
+  "model_version": "civicflow-hybrid-v2.0.0",
+  "generated_at": "2026-12-17T10:26:59.875561+00:00",
+  "random_seed": 42,
+  "software_versions": {
+    "scikit_learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  },
+  "dataset_summary": {
+    "total_records": 2010,
+    "train_count": 1212,
+    "validation_count": 396,
+    "test_count": 402,
+    "challenging_count": 41,
+    "split_strategy": "StratifiedGroupKFold by template_family (zero paraphrase leakage across splits)",
+    "departments": [
+      "Roads",
+      "Water Supply",
+      "Electricity",
+      "Sanitation",
+      "Drainage",
+      "Public Health",
+      "Others"
+    ],
+    "class_distribution": {
+      "Roads": 328,
+      "Water Supply": 342,
+      "Electricity": 300,
+      "Sanitation": 264,
+      "Drainage": 260,
+      "Public Health": 256,
+      "Others": 260
+    },
+    "language_distribution": {
+      "en": 1336,
+      "hinglish": 226,
+      "hi": 224,
+      "mr": 224
+    },
+    "limitations": "Curated synthetic multilingual benchmark created for academic demonstrator evaluation. Not sampled from live municipal portals; real deployment requires local citizen data."
+  },
+  "leakage_audit": {
+    "train_families": 49,
+    "val_families": 16,
+    "test_families": 17,
+    "cross_split_family_overlap": 0,
+    "exact_clean_text_overlap_train_val": 0,
+    "exact_clean_text_overlap_train_test": 0,
+    "near_duplicate_cosine_gt_092_train_test": 0,
+    "mean_max_train_test_similarity": 0.5029
+  },
+  "selected_model": {
+    "name": "Word TF-IDF + Calibrated Linear SVM",
+    "selection_justification": "Selected on validation Macro-F1 (0.7068) and Brier calibration (0.3497), with character+word n-grams improving robustness to typos, Hinglish, Hindi, and Marathi.",
+    "selected_threshold": 0.55,
+    "threshold_selection_policy": "Validation utility maximization (coverage - 2 * selective_risk).",
+    "selected_test_operating_point": {
+      "threshold": 0.55,
+      "total_evaluated": 402,
+      "auto_routed_count": 222,
+      "manual_review_count": 180,
+      "coverage": 0.5522,
+      "review_share": 0.4478,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    }
+  },
+  "model_comparison": [
+    {
+      "model_name": "Majority-Label Baseline",
+      "is_selected": false,
+      "validation_accuracy": 0.202,
+      "validation_macro_f1": 0.048,
+      "validation_brier_score": 1.596,
+      "test_accuracy": 0.0896,
+      "test_macro_precision": 0.0128,
+      "test_macro_recall": 0.1429,
+      "test_macro_f1": 0.0235,
+      "test_weighted_f1": 0.0147,
+      "test_log_loss": 32.8159,
+      "test_brier_score": 1.8209,
+      "test_coverage_at_tau": 1.0,
+      "test_selective_risk_at_tau": 0.9104,
+      "challenging_accuracy": 0.1463,
+      "challenging_macro_f1": 0.0365,
+      "latency_ms_per_query": 0.0132,
+      "model_size_mb": 0.021,
+      "test_support": 402
+    },
+    {
+      "model_name": "Word TF-IDF + Multinomial Naive Bayes",
+      "is_selected": false,
+      "validation_accuracy": 0.6944,
+      "validation_macro_f1": 0.6528,
+      "validation_brier_score": 0.453,
+      "test_accuracy": 0.6169,
+      "test_macro_precision": 0.705,
+      "test_macro_recall": 0.5912,
+      "test_macro_f1": 0.5954,
+      "test_weighted_f1": 0.6293,
+      "test_log_loss": 1.1171,
+      "test_brier_score": 0.4815,
+      "test_coverage_at_tau": 0.4478,
+      "test_selective_risk_at_tau": 0.0222,
+      "challenging_accuracy": 0.8049,
+      "challenging_macro_f1": 0.8198,
+      "latency_ms_per_query": 0.0124,
+      "model_size_mb": 0.063,
+      "test_support": 402
+    },
+    {
+      "model_name": "Word TF-IDF + Logistic Regression",
+      "is_selected": false,
+      "validation_accuracy": 0.7273,
+      "validation_macro_f1": 0.6778,
+      "validation_brier_score": 0.4828,
+      "test_accuracy": 0.704,
+      "test_macro_precision": 0.7871,
+      "test_macro_recall": 0.6983,
+      "test_macro_f1": 0.683,
+      "test_weighted_f1": 0.7157,
+      "test_log_loss": 1.14,
+      "test_brier_score": 0.4997,
+      "test_coverage_at_tau": 0.3308,
+      "test_selective_risk_at_tau": 0.0,
+      "challenging_accuracy": 0.8537,
+      "challenging_macro_f1": 0.8628,
+      "latency_ms_per_query": 0.0124,
+      "model_size_mb": 0.11,
+      "test_support": 402
+    },
+    {
+      "model_name": "Word TF-IDF + Calibrated Linear SVM",
+      "is_selected": true,
+      "validation_accuracy": 0.75,
+      "validation_macro_f1": 0.7068,
+      "validation_brier_score": 0.3497,
+      "test_accuracy": 0.7015,
+      "test_macro_precision": 0.8232,
+      "test_macro_recall": 0.6905,
+      "test_macro_f1": 0.6799,
+      "test_weighted_f1": 0.719,
+      "test_log_loss": 0.8797,
+      "test_brier_score": 0.3714,
+      "test_coverage_at_tau": 0.5522,
+      "test_selective_risk_at_tau": 0.0,
+      "challenging_accuracy": 0.8537,
+      "challenging_macro_f1": 0.8628,
+      "latency_ms_per_query": 0.0203,
+      "model_size_mb": 0.413,
+      "test_support": 402
+    },
+    {
+      "model_name": "Hybrid (Word+Char) TF-IDF + Calibrated SVM",
+      "is_selected": false,
+      "validation_accuracy": 0.7374,
+      "validation_macro_f1": 0.6976,
+      "validation_brier_score": 0.3474,
+      "test_accuracy": 0.7114,
+      "test_macro_precision": 0.7335,
+      "test_macro_recall": 0.7341,
+      "test_macro_f1": 0.6849,
+      "test_weighted_f1": 0.6859,
+      "test_log_loss": 0.8181,
+      "test_brier_score": 0.3496,
+      "test_coverage_at_tau": 0.6269,
+      "test_selective_risk_at_tau": 0.0317,
+      "challenging_accuracy": 0.878,
+      "challenging_macro_f1": 0.8874,
+      "latency_ms_per_query": 0.0932,
+      "model_size_mb": 0.825,
+      "test_support": 402
+    },
+    {
+      "model_name": "TF-IDF + LSA Semantic + Logistic Regression",
+      "is_selected": false,
+      "validation_accuracy": 0.7399,
+      "validation_macro_f1": 0.6962,
+      "validation_brier_score": 0.414,
+      "test_accuracy": 0.704,
+      "test_macro_precision": 0.7876,
+      "test_macro_recall": 0.6983,
+      "test_macro_f1": 0.6833,
+      "test_weighted_f1": 0.7163,
+      "test_log_loss": 0.9959,
+      "test_brier_score": 0.4327,
+      "test_coverage_at_tau": 0.4303,
+      "test_selective_risk_at_tau": 0.0,
+      "challenging_accuracy": 0.7805,
+      "challenging_macro_f1": 0.7981,
+      "latency_ms_per_query": 0.0308,
+      "model_size_mb": 1.69,
+      "test_support": 402
+    }
+  ],
+  "selected_model_per_department": [
+    {
+      "department": "Roads",
+      "precision": 0.2571,
+      "recall": 1.0,
+      "f1": 0.4091,
+      "support": 36
+    },
+    {
+      "department": "Water Supply",
+      "precision": 0.9722,
+      "recall": 1.0,
+      "f1": 0.9859,
+      "support": 70
+    },
+    {
+      "department": "Electricity",
+      "precision": 1.0,
+      "recall": 0.3333,
+      "f1": 0.5,
+      "support": 36
+    },
+    {
+      "department": "Sanitation",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 68
+    },
+    {
+      "department": "Drainage",
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571,
+      "support": 64
+    },
+    {
+      "department": "Public Health",
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667,
+      "support": 64
+    },
+    {
+      "department": "Others",
+      "precision": 0.5333,
+      "recall": 0.25,
+      "f1": 0.3404,
+      "support": 64
+    }
+  ],
+  "selected_model_confusion_matrix": {
+    "labels": [
+      "Roads",
+      "Water Supply",
+      "Electricity",
+      "Sanitation",
+      "Drainage",
+      "Public Health",
+      "Others"
+    ],
+    "matrix": [
+      [
+        36,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        70,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        22,
+        2,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        68,
+        0,
+        0,
+        0
+      ],
+      [
+        16,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0
+      ],
+      [
+        18,
+        0,
+        0,
+        0,
+        0,
+        32,
+        14
+      ],
+      [
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16
+      ]
+    ]
+  },
+  "cm_cell_examples": {
+    "Sanitation||Sanitation": [
+      {
+        "text": "in front of the community market \u0915\u0947 \u092a\u093e\u0938 \u0915\u091a\u0930\u093e \u0921\u093f\u092c\u094d\u092c\u093e \u0915\u0908 \u0926\u093f\u0928\u094b\u0902 \u0938\u0947 \u0916\u093e\u0932\u0940 \u0928\u0939\u0940\u0902 \u0939\u0941\u0906 \u0939\u0948\u0964",
+        "true_department": "Sanitation",
+        "predicted_department": "Sanitation",
+        "confidence": 0.9499,
+        "source": "heldout_test"
+      },
+      {
+        "text": "along MG Road junction \u0915\u0947 \u092a\u093e\u0938 \u0915\u091a\u0930\u093e \u0921\u093f\u092c\u094d\u092c\u093e \u0915\u0908 \u0926\u093f\u0928\u094b\u0902 \u0938\u0947 \u0916\u093e\u0932\u0940 \u0928\u0939\u0940\u0902 \u0939\u0941\u0906 \u0939\u0948\u0964",
+        "true_department": "Sanitation",
+        "predicted_department": "Sanitation",
+        "confidence": 0.9483,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Overflowing litter drums beside Sector 7 shopping complex are spilling trash onto the lane.",
+        "true_department": "Sanitation",
+        "predicted_department": "Sanitation",
+        "confidence": 0.4544,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Community garbage bin opposite the municipal park has not been emptied for over a week now.",
+        "true_department": "Sanitation",
+        "predicted_department": "Sanitation",
+        "confidence": 0.4045,
+        "source": "heldout_test"
+      },
+      {
+        "text": "near the old post office \u0915\u0947 \u092a\u093e\u0938 \u0915\u091a\u0930\u093e \u0921\u093f\u092c\u094d\u092c\u093e \u0915\u0908 \u0926\u093f\u0928\u094b\u0902 \u0938\u0947 \u0916\u093e\u0932\u0940 \u0928\u0939\u0940\u0902 \u0939\u0941\u0906 \u0939\u0948\u0964",
+        "true_department": "Sanitation",
+        "predicted_department": "Sanitation",
+        "confidence": 0.9476,
+        "source": "heldout_test"
+      }
+    ],
+    "Drainage||Drainage": [
+      {
+        "text": "Clogged underground sewer line backs up dirty sewage into houses in Patel Colony block B.",
+        "true_department": "Drainage",
+        "predicted_department": "Drainage",
+        "confidence": 0.379,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Clogged underground sewer line backs up dirty sewage into houses along MG Road junction.",
+        "true_department": "Drainage",
+        "predicted_department": "Drainage",
+        "confidence": 0.3692,
+        "source": "heldout_test"
+      },
+      {
+        "text": "near the government primary school \u092f\u0947\u0925\u0940\u0932 \u0917\u091f\u093e\u0930 \u0924\u0941\u0902\u092c\u0932\u094d\u092f\u093e\u092e\u0941\u0933\u0947 \u0930\u0938\u094d\u0924\u094d\u092f\u093e\u0935\u0930 \u0938\u093e\u0902\u0921\u092a\u093e\u0923\u0940 \u0938\u093e\u091a\u0932\u0947 \u0906\u0939\u0947.",
+        "true_department": "Drainage",
+        "predicted_department": "Drainage",
+        "confidence": 0.854,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Wastewater from the main sewer chamber stagnates near gates at Ambedkar Nagar crossroad.",
+        "true_department": "Drainage",
+        "predicted_department": "Drainage",
+        "confidence": 0.6045,
+        "source": "heldout_test"
+      },
+      {
+        "text": "in front of the community market \u092f\u0947\u0925\u0940\u0932 \u0917\u091f\u093e\u0930 \u0924\u0941\u0902\u092c\u0932\u094d\u092f\u093e\u092e\u0941\u0933\u0947 \u0930\u0938\u094d\u0924\u094d\u092f\u093e\u0935\u0930 \u0938\u093e\u0902\u0921\u092a\u093e\u0923\u0940 \u0938\u093e\u091a\u0932\u0947 \u0906\u0939\u0947.",
+        "true_department": "Drainage",
+        "predicted_department": "Drainage",
+        "confidence": 0.8559,
+        "source": "heldout_test"
+      }
+    ],
+    "Water Supply||Water Supply": [
+      {
+        "text": "Nal mein bahut ganda paani aa raha hai in Patel Colony block B mein every evening this month.",
+        "true_department": "Water Supply",
+        "predicted_department": "Water Supply",
+        "confidence": 0.9669,
+        "source": "heldout_test"
+      },
+      {
+        "text": "outside the railway underpass \u0915\u0947 \u0928\u0932\u094b\u0902 \u092e\u0947\u0902 \u0917\u0902\u0926\u093e \u0914\u0930 \u092c\u0926\u092c\u0942\u0926\u093e\u0930 \u092a\u093e\u0928\u0940 \u0906 \u0930\u0939\u093e \u0939\u0948\u0964",
+        "true_department": "Water Supply",
+        "predicted_department": "Water Supply",
+        "confidence": 0.9544,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Nal mein bahut ganda paani aa raha hai at Ambedkar Nagar crossroad mein for over a week now.",
+        "true_department": "Water Supply",
+        "predicted_department": "Water Supply",
+        "confidence": 0.966,
+        "source": "heldout_test"
+      },
+      {
+        "text": "behind the district library \u0915\u0947 \u0928\u0932\u094b\u0902 \u092e\u0947\u0902 \u0917\u0902\u0926\u093e \u0914\u0930 \u092c\u0926\u092c\u0942\u0926\u093e\u0930 \u092a\u093e\u0928\u0940 \u0906 \u0930\u0939\u093e \u0939\u0948\u0964",
+        "true_department": "Water Supply",
+        "predicted_department": "Water Supply",
+        "confidence": 0.9538,
+        "source": "heldout_test"
+      },
+      {
+        "text": "near the main hospital gate \u0915\u0947 \u0928\u0932\u094b\u0902 \u092e\u0947\u0902 \u0917\u0902\u0926\u093e \u0914\u0930 \u092c\u0926\u092c\u0942\u0926\u093e\u0930 \u092a\u093e\u0928\u0940 \u0906 \u0930\u0939\u093e \u0939\u0948\u0964",
+        "true_department": "Water Supply",
+        "predicted_department": "Water Supply",
+        "confidence": 0.9534,
+        "source": "heldout_test"
+      }
+    ],
+    "Others||Roads": [
+      {
+        "text": "Birth certificate correction application at civic center at Ambedkar Nagar crossroad is pending.",
+        "true_department": "Others",
+        "predicted_department": "Roads",
+        "confidence": 0.2341,
+        "source": "heldout_test"
+      },
+      {
+        "text": "near the main hospital gate \u092f\u0947\u0925\u0940\u0932 \u0938\u093e\u0930\u094d\u0935\u091c\u0928\u093f\u0915 \u0909\u0926\u094d\u092f\u093e\u0928\u093e\u0924\u0940\u0932 \u092c\u093e\u0915\u0947 \u0906\u0923\u093f \u091d\u094b\u092a\u093e\u0933\u0947 \u0924\u0941\u091f\u0932\u0947 \u0906\u0939\u0947\u0924.",
+        "true_department": "Others",
+        "predicted_department": "Roads",
+        "confidence": 0.2892,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Birth certificate correction application at civic center inside Shastri Nagar lane 4 is pending.",
+        "true_department": "Others",
+        "predicted_department": "Roads",
+        "confidence": 0.2382,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Birth certificate correction application at civic center along MG Road junction is pending.",
+        "true_department": "Others",
+        "predicted_department": "Roads",
+        "confidence": 0.2526,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Correction needed for house number spelling in property tax record at Ambedkar Nagar crossroad.",
+        "true_department": "Others",
+        "predicted_department": "Roads",
+        "confidence": 0.2341,
+        "source": "heldout_test"
+      }
+    ],
+    "Roads||Roads": [
+      {
+        "text": "Freshly laid road surface near the main hospital gate washed away leaving sharp stones.",
+        "true_department": "Roads",
+        "predicted_department": "Roads",
+        "confidence": 0.8583,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Road divider railing is bent into the driving lane behind the district library for nearly two weeks.",
+        "true_department": "Roads",
+        "predicted_department": "Roads",
+        "confidence": 0.7383,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Freshly laid road surface behind the district library washed away leaving sharp stones.",
+        "true_department": "Roads",
+        "predicted_department": "Roads",
+        "confidence": 0.8279,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Freshly laid road surface along MG Road junction washed away leaving sharp stones.",
+        "true_department": "Roads",
+        "predicted_department": "Roads",
+        "confidence": 0.8133,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Road divider railing is bent into the driving lane outside the college main entrance for nearly two weeks.",
+        "true_department": "Roads",
+        "predicted_department": "Roads",
+        "confidence": 0.667,
+        "source": "heldout_test"
+      }
+    ],
+    "Public Health||Public Health": [
+      {
+        "text": "\u0939\u092e\u093e\u0930\u0947 \u0907\u0932\u093e\u0915\u0947 outside the railway underpass \u092e\u0947\u0902 \u092e\u091a\u094d\u091b\u0930 \u092c\u0922\u093c \u0917\u090f \u0939\u0948\u0902 \u0914\u0930 \u0921\u0947\u0902\u0917\u0942 \u092b\u0948\u0932 \u0930\u0939\u093e \u0939\u0948\u0964",
+        "true_department": "Public Health",
+        "predicted_department": "Public Health",
+        "confidence": 0.9113,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Clinic mein at Ambedkar Nagar crossroad ke paas fever ki dawai aur vaccine nahi mil rahi.",
+        "true_department": "Public Health",
+        "predicted_department": "Public Health",
+        "confidence": 0.8866,
+        "source": "heldout_test"
+      },
+      {
+        "text": "\u0939\u092e\u093e\u0930\u0947 \u0907\u0932\u093e\u0915\u0947 near the main hospital gate \u092e\u0947\u0902 \u092e\u091a\u094d\u091b\u0930 \u092c\u0922\u093c \u0917\u090f \u0939\u0948\u0902 \u0914\u0930 \u0921\u0947\u0902\u0917\u0942 \u092b\u0948\u0932 \u0930\u0939\u093e \u0939\u0948\u0964",
+        "true_department": "Public Health",
+        "predicted_department": "Public Health",
+        "confidence": 0.9062,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Clinic mein in Patel Colony block B ke paas fever ki dawai aur vaccine nahi mil rahi.",
+        "true_department": "Public Health",
+        "predicted_department": "Public Health",
+        "confidence": 0.8849,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Clinic mein along MG Road junction ke paas fever ki dawai aur vaccine nahi mil rahi.",
+        "true_department": "Public Health",
+        "predicted_department": "Public Health",
+        "confidence": 0.8855,
+        "source": "heldout_test"
+      }
+    ],
+    "Electricity||Roads": [
+      {
+        "text": "Entire stretch of street lamps beside Sector 7 shopping complex has been out since last Friday.",
+        "true_department": "Electricity",
+        "predicted_department": "Roads",
+        "confidence": 0.2212,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Entire stretch of street lamps outside the railway underpass has been out since last Friday.",
+        "true_department": "Electricity",
+        "predicted_department": "Roads",
+        "confidence": 0.2341,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Entire stretch of street lamps near the old post office has been out since early morning today.",
+        "true_department": "Electricity",
+        "predicted_department": "Roads",
+        "confidence": 0.198,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Entire stretch of street lamps behind the district library has been out since last Friday.",
+        "true_department": "Electricity",
+        "predicted_department": "Roads",
+        "confidence": 0.222,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Entire stretch of street lamps in Patel Colony block B has been out since last Friday.",
+        "true_department": "Electricity",
+        "predicted_department": "Roads",
+        "confidence": 0.2205,
+        "source": "heldout_test"
+      }
+    ],
+    "Others||Others": [
+      {
+        "text": "\u0928\u0917\u0930\u092a\u093e\u0932\u093f\u0915\u093e \u0909\u0926\u094d\u092f\u093e\u0928 near the government primary school \u0915\u0947 \u091d\u0942\u0932\u0947 \u091f\u0942\u091f \u0917\u090f \u0939\u0948\u0902 \u0914\u0930 \u092e\u0930\u092e\u094d\u092e\u0924 \u0915\u0940 \u091c\u0930\u0942\u0930\u0924 \u0939\u0948\u0964",
+        "true_department": "Others",
+        "predicted_department": "Others",
+        "confidence": 0.6206,
+        "source": "heldout_test"
+      },
+      {
+        "text": "\u0928\u0917\u0930\u092a\u093e\u0932\u093f\u0915\u093e \u0909\u0926\u094d\u092f\u093e\u0928 beside the central bus stand \u0915\u0947 \u091d\u0942\u0932\u0947 \u091f\u0942\u091f \u0917\u090f \u0939\u0948\u0902 \u0914\u0930 \u092e\u0930\u092e\u094d\u092e\u0924 \u0915\u0940 \u091c\u0930\u0942\u0930\u0924 \u0939\u0948\u0964",
+        "true_department": "Others",
+        "predicted_department": "Others",
+        "confidence": 0.5797,
+        "source": "heldout_test"
+      },
+      {
+        "text": "\u0928\u0917\u0930\u092a\u093e\u0932\u093f\u0915\u093e \u0909\u0926\u094d\u092f\u093e\u0928 along Station Road stretch \u0915\u0947 \u091d\u0942\u0932\u0947 \u091f\u0942\u091f \u0917\u090f \u0939\u0948\u0902 \u0914\u0930 \u092e\u0930\u092e\u094d\u092e\u0924 \u0915\u0940 \u091c\u0930\u0942\u0930\u0924 \u0939\u0948\u0964",
+        "true_department": "Others",
+        "predicted_department": "Others",
+        "confidence": 0.5783,
+        "source": "heldout_test"
+      },
+      {
+        "text": "\u0928\u0917\u0930\u092a\u093e\u0932\u093f\u0915\u093e \u0909\u0926\u094d\u092f\u093e\u0928 in front of the community market \u0915\u0947 \u091d\u0942\u0932\u0947 \u091f\u0942\u091f \u0917\u090f \u0939\u0948\u0902 \u0914\u0930 \u092e\u0930\u092e\u094d\u092e\u0924 \u0915\u0940 \u091c\u0930\u0942\u0930\u0924 \u0939\u0948\u0964",
+        "true_department": "Others",
+        "predicted_department": "Others",
+        "confidence": 0.5716,
+        "source": "heldout_test"
+      },
+      {
+        "text": "\u0928\u0917\u0930\u092a\u093e\u0932\u093f\u0915\u093e \u0909\u0926\u094d\u092f\u093e\u0928 behind the district library \u0915\u0947 \u091d\u0942\u0932\u0947 \u091f\u0942\u091f \u0917\u090f \u0939\u0948\u0902 \u0914\u0930 \u092e\u0930\u092e\u094d\u092e\u0924 \u0915\u0940 \u091c\u0930\u0942\u0930\u0924 \u0939\u0948\u0964",
+        "true_department": "Others",
+        "predicted_department": "Others",
+        "confidence": 0.5742,
+        "source": "heldout_test"
+      }
+    ],
+    "Drainage||Roads": [
+      {
+        "text": "\u0939\u092e\u093e\u0930\u0947 \u0907\u0932\u093e\u0915\u0947 opposite the municipal park \u092e\u0947\u0902 \u0916\u0941\u0932\u093e \u092e\u0948\u0928\u0939\u094b\u0932 \u0926\u0941\u0930\u094d\u0918\u091f\u0928\u093e \u0915\u093e \u0915\u093e\u0930\u0923 \u092c\u0928 \u0938\u0915\u0924\u093e \u0939\u0948\u0964",
+        "true_department": "Drainage",
+        "predicted_department": "Roads",
+        "confidence": 0.4575,
+        "source": "heldout_test"
+      },
+      {
+        "text": "\u0939\u092e\u093e\u0930\u0947 \u0907\u0932\u093e\u0915\u0947 in Patel Colony block B \u092e\u0947\u0902 \u0916\u0941\u0932\u093e \u092e\u0948\u0928\u0939\u094b\u0932 \u0926\u0941\u0930\u094d\u0918\u091f\u0928\u093e \u0915\u093e \u0915\u093e\u0930\u0923 \u092c\u0928 \u0938\u0915\u0924\u093e \u0939\u0948\u0964",
+        "true_department": "Drainage",
+        "predicted_department": "Roads",
+        "confidence": 0.4465,
+        "source": "heldout_test"
+      },
+      {
+        "text": "\u0939\u092e\u093e\u0930\u0947 \u0907\u0932\u093e\u0915\u0947 at Ambedkar Nagar crossroad \u092e\u0947\u0902 \u0916\u0941\u0932\u093e \u092e\u0948\u0928\u0939\u094b\u0932 \u0926\u0941\u0930\u094d\u0918\u091f\u0928\u093e \u0915\u093e \u0915\u093e\u0930\u0923 \u092c\u0928 \u0938\u0915\u0924\u093e \u0939\u0948\u0964",
+        "true_department": "Drainage",
+        "predicted_department": "Roads",
+        "confidence": 0.4574,
+        "source": "heldout_test"
+      },
+      {
+        "text": "\u0939\u092e\u093e\u0930\u0947 \u0907\u0932\u093e\u0915\u0947 in front of the community market \u092e\u0947\u0902 \u0916\u0941\u0932\u093e \u092e\u0948\u0928\u0939\u094b\u0932 \u0926\u0941\u0930\u094d\u0918\u091f\u0928\u093e \u0915\u093e \u0915\u093e\u0930\u0923 \u092c\u0928 \u0938\u0915\u0924\u093e \u0939\u0948\u0964",
+        "true_department": "Drainage",
+        "predicted_department": "Roads",
+        "confidence": 0.4547,
+        "source": "heldout_test"
+      },
+      {
+        "text": "\u0939\u092e\u093e\u0930\u0947 \u0907\u0932\u093e\u0915\u0947 near Gandhi Chowk circle \u092e\u0947\u0902 \u0916\u0941\u0932\u093e \u092e\u0948\u0928\u0939\u094b\u0932 \u0926\u0941\u0930\u094d\u0918\u091f\u0928\u093e \u0915\u093e \u0915\u093e\u0930\u0923 \u092c\u0928 \u0938\u0915\u0924\u093e \u0939\u0948\u0964",
+        "true_department": "Drainage",
+        "predicted_department": "Roads",
+        "confidence": 0.4646,
+        "source": "heldout_test"
+      }
+    ],
+    "Public Health||Roads": [
+      {
+        "text": "Neighborhood dispensary behind the district library lacks essential antibiotics and pediatric syrup.",
+        "true_department": "Public Health",
+        "predicted_department": "Roads",
+        "confidence": 0.2236,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Neighborhood dispensary in front of the community market lacks essential antibiotics and pediatric syrup.",
+        "true_department": "Public Health",
+        "predicted_department": "Roads",
+        "confidence": 0.2336,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Neighborhood dispensary beside Sector 7 shopping complex lacks essential antibiotics and pediatric syrup.",
+        "true_department": "Public Health",
+        "predicted_department": "Roads",
+        "confidence": 0.222,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Neighborhood dispensary at Ambedkar Nagar crossroad lacks essential antibiotics and pediatric syrup.",
+        "true_department": "Public Health",
+        "predicted_department": "Roads",
+        "confidence": 0.2341,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Neighborhood dispensary inside Shastri Nagar lane 4 lacks essential antibiotics and pediatric syrup.",
+        "true_department": "Public Health",
+        "predicted_department": "Roads",
+        "confidence": 0.2382,
+        "source": "heldout_test"
+      }
+    ],
+    "Electricity||Electricity": [
+      {
+        "text": "Streetlight timer switch outside the railway underpass stays on at noon and turns off after sunset.",
+        "true_department": "Electricity",
+        "predicted_department": "Electricity",
+        "confidence": 0.9028,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Streetlight timer switch inside Shastri Nagar lane 4 stays on at noon and turns off after sunset.",
+        "true_department": "Electricity",
+        "predicted_department": "Electricity",
+        "confidence": 0.8596,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Streetlight timer switch outside the college main entrance stays on at noon and turns off after sunset.",
+        "true_department": "Electricity",
+        "predicted_department": "Electricity",
+        "confidence": 0.8654,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Streetlight timer switch opposite the municipal park stays on at noon and turns off after sunset.",
+        "true_department": "Electricity",
+        "predicted_department": "Electricity",
+        "confidence": 0.8883,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Streetlight timer switch near the old post office stays on at noon and turns off after sunset.",
+        "true_department": "Electricity",
+        "predicted_department": "Electricity",
+        "confidence": 0.8732,
+        "source": "heldout_test"
+      }
+    ],
+    "Public Health||Others": [
+      {
+        "text": "Municipal diagnostic lab beside the central bus stand has non-functional blood testing equipment.",
+        "true_department": "Public Health",
+        "predicted_department": "Others",
+        "confidence": 0.2098,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Municipal diagnostic lab at Ambedkar Nagar crossroad has non-functional blood testing equipment.",
+        "true_department": "Public Health",
+        "predicted_department": "Others",
+        "confidence": 0.2203,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Municipal diagnostic lab behind the district library has non-functional blood testing equipment.",
+        "true_department": "Public Health",
+        "predicted_department": "Others",
+        "confidence": 0.2297,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Municipal diagnostic lab near the main hospital gate has non-functional blood testing equipment.",
+        "true_department": "Public Health",
+        "predicted_department": "Others",
+        "confidence": 0.2191,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Municipal diagnostic lab near the government primary school has non-functional blood testing equipment.",
+        "true_department": "Public Health",
+        "predicted_department": "Others",
+        "confidence": 0.2142,
+        "source": "heldout_test"
+      }
+    ],
+    "Electricity||Water Supply": [
+      {
+        "text": "Entire stretch of street lamps opposite the municipal park has been out since the recent heavy rain.",
+        "true_department": "Electricity",
+        "predicted_department": "Water Supply",
+        "confidence": 0.2164,
+        "source": "heldout_test"
+      },
+      {
+        "text": "Entire stretch of street lamps behind the district library has been out since early morning today.",
+        "true_department": "Electricity",
+        "predicted_department": "Water Supply",
+        "confidence": 0.1968,
+        "source": "heldout_test"
+      }
+    ],
+    "Electricity||Public Health": [
+      {
+        "text": "Streetlights do not turn on after sunset.",
+        "true_department": "Electricity",
+        "predicted_department": "Public Health",
+        "confidence": 0.34,
+        "source": "challenging_suite"
+      }
+    ],
+    "Drainage||Water Supply": [
+      {
+        "text": "Dirty stagnant water near the broken corner breeds mosquitoes.",
+        "true_department": "Drainage",
+        "predicted_department": "Water Supply",
+        "confidence": 0.7767,
+        "source": "challenging_suite"
+      }
+    ],
+    "Public Health||Sanitation": [
+      {
+        "text": "Foul smell and rotting waste outside the neighborhood dispensary.",
+        "true_department": "Public Health",
+        "predicted_department": "Sanitation",
+        "confidence": 0.5964,
+        "source": "challenging_suite"
+      }
+    ],
+    "Water Supply||Roads": [
+      {
+        "text": "Water leaking from roadside joint ruined the tar surface.",
+        "true_department": "Water Supply",
+        "predicted_department": "Roads",
+        "confidence": 0.7869,
+        "source": "challenging_suite"
+      }
+    ],
+    "Roads||Sanitation": [
+      {
+        "text": "Potholes on the lane and garbage bin has not been emptied.",
+        "true_department": "Roads",
+        "predicted_department": "Sanitation",
+        "confidence": 0.7714,
+        "source": "challenging_suite"
+      }
+    ]
+  },
+  "language_performance": {
+    "en": {
+      "split": "group_heldout_test",
+      "support": 240,
+      "accuracy": 0.6333,
+      "macro_f1": 0.5676
+    },
+    "hi": {
+      "split": "group_heldout_test",
+      "support": 80,
+      "accuracy": 0.8,
+      "macro_f1": 0.6667
+    },
+    "hinglish": {
+      "split": "group_heldout_test",
+      "support": 34,
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "mr": {
+      "split": "group_heldout_test",
+      "support": 48,
+      "accuracy": 0.6667,
+      "macro_f1": 0.5
+    }
+  },
+  "challenging_eval_summary": {
+    "overall_accuracy": 0.8537,
+    "overall_macro_f1": 0.8628,
+    "by_category": [
+      {
+        "category": "ambiguous",
+        "support": 4,
+        "accuracy": 0.25
+      },
+      {
+        "category": "hindi",
+        "support": 6,
+        "accuracy": 1.0
+      },
+      {
+        "category": "hinglish",
+        "support": 6,
+        "accuracy": 1.0
+      },
+      {
+        "category": "incomplete_info",
+        "support": 1,
+        "accuracy": 1.0
+      },
+      {
+        "category": "informal_others",
+        "support": 1,
+        "accuracy": 1.0
+      },
+      {
+        "category": "marathi",
+        "support": 6,
+        "accuracy": 1.0
+      },
+      {
+        "category": "multi_issue",
+        "support": 2,
+        "accuracy": 0.0
+      },
+      {
+        "category": "negation",
+        "support": 3,
+        "accuracy": 0.6667
+      },
+      {
+        "category": "out_of_domain",
+        "support": 1,
+        "accuracy": 1.0
+      },
+      {
+        "category": "short_complaint",
+        "support": 5,
+        "accuracy": 1.0
+      },
+      {
+        "category": "spelling_mistakes",
+        "support": 6,
+        "accuracy": 1.0
+      }
+    ]
+  },
+  "error_analysis": [
+    {
+      "text": "Birth certificate correction application at civic center at Ambedkar Nagar crossroad is pending.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.2341,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "near the main hospital gate \u092f\u0947\u0925\u0940\u0932 \u0938\u093e\u0930\u094d\u0935\u091c\u0928\u093f\u0915 \u0909\u0926\u094d\u092f\u093e\u0928\u093e\u0924\u0940\u0932 \u092c\u093e\u0915\u0947 \u0906\u0923\u093f \u091d\u094b\u092a\u093e\u0933\u0947 \u0924\u0941\u091f\u0932\u0947 \u0906\u0939\u0947\u0924.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.2892,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Birth certificate correction application at civic center inside Shastri Nagar lane 4 is pending.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.2382,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Entire stretch of street lamps beside Sector 7 shopping complex has been out since last Friday.",
+      "expected_department": "Electricity",
+      "predicted_department": "Roads",
+      "confidence": 0.2212,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Birth certificate correction application at civic center along MG Road junction is pending.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.2526,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "\u0939\u092e\u093e\u0930\u0947 \u0907\u0932\u093e\u0915\u0947 opposite the municipal park \u092e\u0947\u0902 \u0916\u0941\u0932\u093e \u092e\u0948\u0928\u0939\u094b\u0932 \u0926\u0941\u0930\u094d\u0918\u091f\u0928\u093e \u0915\u093e \u0915\u093e\u0930\u0923 \u092c\u0928 \u0938\u0915\u0924\u093e \u0939\u0948\u0964",
+      "expected_department": "Drainage",
+      "predicted_department": "Roads",
+      "confidence": 0.4575,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Correction needed for house number spelling in property tax record at Ambedkar Nagar crossroad.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.2341,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Neighborhood dispensary behind the district library lacks essential antibiotics and pediatric syrup.",
+      "expected_department": "Public Health",
+      "predicted_department": "Roads",
+      "confidence": 0.2236,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Birth certificate correction application at civic center beside Sector 7 shopping complex is pending.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.222,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Entire stretch of street lamps outside the railway underpass has been out since last Friday.",
+      "expected_department": "Electricity",
+      "predicted_department": "Roads",
+      "confidence": 0.2341,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Birth certificate correction application at civic center outside the railway underpass is pending.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.2474,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Correction needed for house number spelling in property tax record inside Shastri Nagar lane 4.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.2382,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Birth certificate correction application at civic center along Station Road stretch is pending.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.2581,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Entire stretch of street lamps near the old post office has been out since early morning today.",
+      "expected_department": "Electricity",
+      "predicted_department": "Roads",
+      "confidence": 0.198,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Entire stretch of street lamps behind the district library has been out since last Friday.",
+      "expected_department": "Electricity",
+      "predicted_department": "Roads",
+      "confidence": 0.222,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "\u0939\u092e\u093e\u0930\u0947 \u0907\u0932\u093e\u0915\u0947 in Patel Colony block B \u092e\u0947\u0902 \u0916\u0941\u0932\u093e \u092e\u0948\u0928\u0939\u094b\u0932 \u0926\u0941\u0930\u094d\u0918\u091f\u0928\u093e \u0915\u093e \u0915\u093e\u0930\u0923 \u092c\u0928 \u0938\u0915\u0924\u093e \u0939\u0948\u0964",
+      "expected_department": "Drainage",
+      "predicted_department": "Roads",
+      "confidence": 0.4465,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "\u0939\u092e\u093e\u0930\u0947 \u0907\u0932\u093e\u0915\u0947 at Ambedkar Nagar crossroad \u092e\u0947\u0902 \u0916\u0941\u0932\u093e \u092e\u0948\u0928\u0939\u094b\u0932 \u0926\u0941\u0930\u094d\u0918\u091f\u0928\u093e \u0915\u093e \u0915\u093e\u0930\u0923 \u092c\u0928 \u0938\u0915\u0924\u093e \u0939\u0948\u0964",
+      "expected_department": "Drainage",
+      "predicted_department": "Roads",
+      "confidence": 0.4574,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Correction needed for house number spelling in property tax record behind the district library.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.2236,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "along MG Road junction \u092f\u0947\u0925\u0940\u0932 \u0938\u093e\u0930\u094d\u0935\u091c\u0928\u093f\u0915 \u0909\u0926\u094d\u092f\u093e\u0928\u093e\u0924\u0940\u0932 \u092c\u093e\u0915\u0947 \u0906\u0923\u093f \u091d\u094b\u092a\u093e\u0933\u0947 \u0924\u0941\u091f\u0932\u0947 \u0906\u0939\u0947\u0924.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.2975,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Correction needed for house number spelling in property tax record opposite the municipal park.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.2302,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Neighborhood dispensary in front of the community market lacks essential antibiotics and pediatric syrup.",
+      "expected_department": "Public Health",
+      "predicted_department": "Roads",
+      "confidence": 0.2336,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "inside Shastri Nagar lane 4 \u092f\u0947\u0925\u0940\u0932 \u0938\u093e\u0930\u094d\u0935\u091c\u0928\u093f\u0915 \u0909\u0926\u094d\u092f\u093e\u0928\u093e\u0924\u0940\u0932 \u092c\u093e\u0915\u0947 \u0906\u0923\u093f \u091d\u094b\u092a\u093e\u0933\u0947 \u0924\u0941\u091f\u0932\u0947 \u0906\u0939\u0947\u0924.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.2889,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "outside the college main entrance \u092f\u0947\u0925\u0940\u0932 \u0938\u093e\u0930\u094d\u0935\u091c\u0928\u093f\u0915 \u0909\u0926\u094d\u092f\u093e\u0928\u093e\u0924\u0940\u0932 \u092c\u093e\u0915\u0947 \u0906\u0923\u093f \u091d\u094b\u092a\u093e\u0933\u0947 \u0924\u0941\u091f\u0932\u0947 \u0906\u0939\u0947\u0924.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.2846,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "outside the railway underpass \u092f\u0947\u0925\u0940\u0932 \u0938\u093e\u0930\u094d\u0935\u091c\u0928\u093f\u0915 \u0909\u0926\u094d\u092f\u093e\u0928\u093e\u0924\u0940\u0932 \u092c\u093e\u0915\u0947 \u0906\u0923\u093f \u091d\u094b\u092a\u093e\u0933\u0947 \u0924\u0941\u091f\u0932\u0947 \u0906\u0939\u0947\u0924.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.3032,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "at Ambedkar Nagar crossroad \u092f\u0947\u0925\u0940\u0932 \u0938\u093e\u0930\u094d\u0935\u091c\u0928\u093f\u0915 \u0909\u0926\u094d\u092f\u093e\u0928\u093e\u0924\u0940\u0932 \u092c\u093e\u0915\u0947 \u0906\u0923\u093f \u091d\u094b\u092a\u093e\u0933\u0947 \u0924\u0941\u091f\u0932\u0947 \u0906\u0939\u0947\u0924.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.2958,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "\u0939\u092e\u093e\u0930\u0947 \u0907\u0932\u093e\u0915\u0947 in front of the community market \u092e\u0947\u0902 \u0916\u0941\u0932\u093e \u092e\u0948\u0928\u0939\u094b\u0932 \u0926\u0941\u0930\u094d\u0918\u091f\u0928\u093e \u0915\u093e \u0915\u093e\u0930\u0923 \u092c\u0928 \u0938\u0915\u0924\u093e \u0939\u0948\u0964",
+      "expected_department": "Drainage",
+      "predicted_department": "Roads",
+      "confidence": 0.4547,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "beside the central bus stand \u092f\u0947\u0925\u0940\u0932 \u0938\u093e\u0930\u094d\u0935\u091c\u0928\u093f\u0915 \u0909\u0926\u094d\u092f\u093e\u0928\u093e\u0924\u0940\u0932 \u092c\u093e\u0915\u0947 \u0906\u0923\u093f \u091d\u094b\u092a\u093e\u0933\u0947 \u0924\u0941\u091f\u0932\u0947 \u0906\u0939\u0947\u0924.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.2787,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Neighborhood dispensary beside Sector 7 shopping complex lacks essential antibiotics and pediatric syrup.",
+      "expected_department": "Public Health",
+      "predicted_department": "Roads",
+      "confidence": 0.222,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "\u0939\u092e\u093e\u0930\u0947 \u0907\u0932\u093e\u0915\u0947 near Gandhi Chowk circle \u092e\u0947\u0902 \u0916\u0941\u0932\u093e \u092e\u0948\u0928\u0939\u094b\u0932 \u0926\u0941\u0930\u094d\u0918\u091f\u0928\u093e \u0915\u093e \u0915\u093e\u0930\u0923 \u092c\u0928 \u0938\u0915\u0924\u093e \u0939\u0948\u0964",
+      "expected_department": "Drainage",
+      "predicted_department": "Roads",
+      "confidence": 0.4646,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "near the old post office \u092f\u0947\u0925\u0940\u0932 \u0938\u093e\u0930\u094d\u0935\u091c\u0928\u093f\u0915 \u0909\u0926\u094d\u092f\u093e\u0928\u093e\u0924\u0940\u0932 \u092c\u093e\u0915\u0947 \u0906\u0923\u093f \u091d\u094b\u092a\u093e\u0933\u0947 \u0924\u0941\u091f\u0932\u0947 \u0906\u0939\u0947\u0924.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.283,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "\u0939\u092e\u093e\u0930\u0947 \u0907\u0932\u093e\u0915\u0947 outside the college main entrance \u092e\u0947\u0902 \u0916\u0941\u0932\u093e \u092e\u0948\u0928\u0939\u094b\u0932 \u0926\u0941\u0930\u094d\u0918\u091f\u0928\u093e \u0915\u093e \u0915\u093e\u0930\u0923 \u092c\u0928 \u0938\u0915\u0924\u093e \u0939\u0948\u0964",
+      "expected_department": "Drainage",
+      "predicted_department": "Roads",
+      "confidence": 0.4483,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Municipal diagnostic lab beside the central bus stand has non-functional blood testing equipment.",
+      "expected_department": "Public Health",
+      "predicted_department": "Others",
+      "confidence": 0.2098,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Municipal diagnostic lab at Ambedkar Nagar crossroad has non-functional blood testing equipment.",
+      "expected_department": "Public Health",
+      "predicted_department": "Others",
+      "confidence": 0.2203,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Birth certificate correction application at civic center in Patel Colony block B is pending.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.2219,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "\u0939\u092e\u093e\u0930\u0947 \u0907\u0932\u093e\u0915\u0947 outside the railway underpass \u092e\u0947\u0902 \u0916\u0941\u0932\u093e \u092e\u0948\u0928\u0939\u094b\u0932 \u0926\u0941\u0930\u094d\u0918\u091f\u0928\u093e \u0915\u093e \u0915\u093e\u0930\u0923 \u092c\u0928 \u0938\u0915\u0924\u093e \u0939\u0948\u0964",
+      "expected_department": "Drainage",
+      "predicted_department": "Roads",
+      "confidence": 0.4749,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Municipal diagnostic lab behind the district library has non-functional blood testing equipment.",
+      "expected_department": "Public Health",
+      "predicted_department": "Others",
+      "confidence": 0.2297,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Birth certificate correction application at civic center behind the district library is pending.",
+      "expected_department": "Others",
+      "predicted_department": "Roads",
+      "confidence": 0.2236,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Municipal diagnostic lab near the main hospital gate has non-functional blood testing equipment.",
+      "expected_department": "Public Health",
+      "predicted_department": "Others",
+      "confidence": 0.2191,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Entire stretch of street lamps in Patel Colony block B has been out since last Friday.",
+      "expected_department": "Electricity",
+      "predicted_department": "Roads",
+      "confidence": 0.2205,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    },
+    {
+      "text": "Entire stretch of street lamps at Ambedkar Nagar crossroad has been out for nearly two weeks.",
+      "expected_department": "Electricity",
+      "predicted_department": "Roads",
+      "confidence": 0.3781,
+      "would_defer_to_review": true,
+      "error_category": "cross_department_overlap",
+      "source": "heldout_test"
+    }
+  ],
+  "validation_threshold_sweep": [
+    {
+      "threshold": 0.4,
+      "total_evaluated": 396,
+      "auto_routed_count": 297,
+      "manual_review_count": 99,
+      "coverage": 0.75,
+      "review_share": 0.25,
+      "auto_routed_errors": 33,
+      "selective_risk": 0.1111,
+      "auto_accuracy": 0.8889
+    },
+    {
+      "threshold": 0.45,
+      "total_evaluated": 396,
+      "auto_routed_count": 291,
+      "manual_review_count": 105,
+      "coverage": 0.7348,
+      "review_share": 0.2652,
+      "auto_routed_errors": 31,
+      "selective_risk": 0.1065,
+      "auto_accuracy": 0.8935
+    },
+    {
+      "threshold": 0.5,
+      "total_evaluated": 396,
+      "auto_routed_count": 230,
+      "manual_review_count": 166,
+      "coverage": 0.5808,
+      "review_share": 0.4192,
+      "auto_routed_errors": 7,
+      "selective_risk": 0.0304,
+      "auto_accuracy": 0.9696
+    },
+    {
+      "threshold": 0.55,
+      "total_evaluated": 396,
+      "auto_routed_count": 216,
+      "manual_review_count": 180,
+      "coverage": 0.5455,
+      "review_share": 0.4545,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.6,
+      "total_evaluated": 396,
+      "auto_routed_count": 216,
+      "manual_review_count": 180,
+      "coverage": 0.5455,
+      "review_share": 0.4545,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.65,
+      "total_evaluated": 396,
+      "auto_routed_count": 216,
+      "manual_review_count": 180,
+      "coverage": 0.5455,
+      "review_share": 0.4545,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.7,
+      "total_evaluated": 396,
+      "auto_routed_count": 214,
+      "manual_review_count": 182,
+      "coverage": 0.5404,
+      "review_share": 0.4596,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.75,
+      "total_evaluated": 396,
+      "auto_routed_count": 193,
+      "manual_review_count": 203,
+      "coverage": 0.4874,
+      "review_share": 0.5126,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.8,
+      "total_evaluated": 396,
+      "auto_routed_count": 172,
+      "manual_review_count": 224,
+      "coverage": 0.4343,
+      "review_share": 0.5657,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.85,
+      "total_evaluated": 396,
+      "auto_routed_count": 113,
+      "manual_review_count": 283,
+      "coverage": 0.2854,
+      "review_share": 0.7146,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    }
+  ],
+  "test_threshold_sweep": [
+    {
+      "threshold": 0.4,
+      "total_evaluated": 402,
+      "auto_routed_count": 280,
+      "manual_review_count": 122,
+      "coverage": 0.6965,
+      "review_share": 0.3035,
+      "auto_routed_errors": 16,
+      "selective_risk": 0.0571,
+      "auto_accuracy": 0.9429
+    },
+    {
+      "threshold": 0.45,
+      "total_evaluated": 402,
+      "auto_routed_count": 253,
+      "manual_review_count": 149,
+      "coverage": 0.6294,
+      "review_share": 0.3706,
+      "auto_routed_errors": 11,
+      "selective_risk": 0.0435,
+      "auto_accuracy": 0.9565
+    },
+    {
+      "threshold": 0.5,
+      "total_evaluated": 402,
+      "auto_routed_count": 230,
+      "manual_review_count": 172,
+      "coverage": 0.5721,
+      "review_share": 0.4279,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.55,
+      "total_evaluated": 402,
+      "auto_routed_count": 222,
+      "manual_review_count": 180,
+      "coverage": 0.5522,
+      "review_share": 0.4478,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.6,
+      "total_evaluated": 402,
+      "auto_routed_count": 185,
+      "manual_review_count": 217,
+      "coverage": 0.4602,
+      "review_share": 0.5398,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.65,
+      "total_evaluated": 402,
+      "auto_routed_count": 176,
+      "manual_review_count": 226,
+      "coverage": 0.4378,
+      "review_share": 0.5622,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.7,
+      "total_evaluated": 402,
+      "auto_routed_count": 175,
+      "manual_review_count": 227,
+      "coverage": 0.4353,
+      "review_share": 0.5647,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.75,
+      "total_evaluated": 402,
+      "auto_routed_count": 173,
+      "manual_review_count": 229,
+      "coverage": 0.4303,
+      "review_share": 0.5697,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.8,
+      "total_evaluated": 402,
+      "auto_routed_count": 173,
+      "manual_review_count": 229,
+      "coverage": 0.4303,
+      "review_share": 0.5697,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "threshold": 0.85,
+      "total_evaluated": 402,
+      "auto_routed_count": 166,
+      "manual_review_count": 236,
+      "coverage": 0.4129,
+      "review_share": 0.5871,
+      "auto_routed_errors": 0,
+      "selective_risk": 0.0,
+      "auto_accuracy": 1.0
+    }
+  ],
+  "validation_predictions": [
+    {
+      "max_prob": 0.9183,
+      "correct": true,
+      "true_department": "Sanitation",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.9592,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.3274,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9584,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9465,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3387,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.8258,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9474,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4549,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.7556,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.4861,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.89,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.401,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.7377,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.7791,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9798,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.309,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.3206,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.302,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.8293,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8029,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.8041,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.9598,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9181,
+      "correct": true,
+      "true_department": "Sanitation",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.9447,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9211,
+      "correct": true,
+      "true_department": "Sanitation",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.7632,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9158,
+      "correct": true,
+      "true_department": "Sanitation",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.8253,
+      "correct": true,
+      "true_department": "Public Health",
+      "predicted_department": "Public Health"
+    },
+    {
+      "max_prob": 0.7434,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.917,
+      "correct": true,
+      "true_department": "Sanitation",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.9602,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.8155,
+      "correct": true,
+      "true_department": "Public Health",
+      "predicted_department": "Public Health"
+    },
+    {
+      "max_prob": 0.9173,
+      "correct": true,
+      "true_department": "Sanitation",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.708,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.8224,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.3898,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.7584,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.4651,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9526,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.3013,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.8486,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.4598,
+      "correct": true,
+      "true_department": "Others",
+      "predicted_department": "Others"
+    },
+    {
+      "max_prob": 0.475,
+      "correct": false,
+      "true_department": "Others",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9456,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.7864,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9219,
+      "correct": true,
+      "true_department": "Sanitation",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.453,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.947,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.2722,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8181,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.5054,
+      "correct": false,
+      "true_department": "Others",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.7159,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.2957,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.8774,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3877,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.2552,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.326,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.264,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4736,
+      "correct": true,
+      "true_department": "Others",
+      "predicted_department": "Others"
+    },
+    {
+      "max_prob": 0.7847,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.255,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.8106,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9166,
+      "correct": true,
+      "true_department": "Sanitation",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.8216,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4578,
+      "correct": false,
+      "true_department": "Drainage",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3189,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.9803,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.4609,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.3147,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8178,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.3012,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.7614,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9598,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9173,
+      "correct": true,
+      "true_department": "Sanitation",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.8151,
+      "correct": true,
+      "true_department": "Public Health",
+      "predicted_department": "Public Health"
+    },
+    {
+      "max_prob": 0.9573,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.3049,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.959,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.8912,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9471,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.7053,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.4722,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3084,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.4683,
+      "correct": true,
+      "true_department": "Others",
+      "predicted_department": "Others"
+    },
+    {
+      "max_prob": 0.4877,
+      "correct": false,
+      "true_department": "Others",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3148,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3072,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.4638,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.2918,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.7864,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.8066,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.9794,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9801,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9568,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.2625,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9583,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9581,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.3759,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.4383,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.4606,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3173,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8166,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3541,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.8885,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.2837,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9463,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3916,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.3597,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.3639,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.2526,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.4825,
+      "correct": false,
+      "true_department": "Drainage",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.7227,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.959,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.8772,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.321,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.4616,
+      "correct": true,
+      "true_department": "Others",
+      "predicted_department": "Others"
+    },
+    {
+      "max_prob": 0.8125,
+      "correct": true,
+      "true_department": "Public Health",
+      "predicted_department": "Public Health"
+    },
+    {
+      "max_prob": 0.3063,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8959,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.2517,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.9618,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.8894,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.7072,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.863,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9397,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.894,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4825,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3454,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.2794,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4522,
+      "correct": true,
+      "true_department": "Others",
+      "predicted_department": "Others"
+    },
+    {
+      "max_prob": 0.3182,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.945,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4658,
+      "correct": false,
+      "true_department": "Drainage",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4588,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.7459,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.7523,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9796,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.8297,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.3119,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3049,
+      "correct": true,
+      "true_department": "Public Health",
+      "predicted_department": "Public Health"
+    },
+    {
+      "max_prob": 0.9584,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9206,
+      "correct": true,
+      "true_department": "Sanitation",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.8953,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4657,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4498,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.7678,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.3558,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.4932,
+      "correct": false,
+      "true_department": "Others",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8089,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.4653,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3847,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.3584,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.4746,
+      "correct": true,
+      "true_department": "Others",
+      "predicted_department": "Others"
+    },
+    {
+      "max_prob": 0.4806,
+      "correct": false,
+      "true_department": "Drainage",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4628,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4759,
+      "correct": true,
+      "true_department": "Others",
+      "predicted_department": "Others"
+    },
+    {
+      "max_prob": 0.8489,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.921,
+      "correct": true,
+      "true_department": "Sanitation",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.8049,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.891,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9446,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8249,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8908,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9627,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.3714,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.2869,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.7993,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.8383,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.7306,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.2839,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9587,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9588,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.2518,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.9796,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9801,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9577,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.8209,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9623,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.8017,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.7548,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.3797,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.4953,
+      "correct": false,
+      "true_department": "Drainage",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4555,
+      "correct": false,
+      "true_department": "Drainage",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4797,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8296,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.957,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9591,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.8128,
+      "correct": true,
+      "true_department": "Public Health",
+      "predicted_department": "Public Health"
+    },
+    {
+      "max_prob": 0.9621,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.4582,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.954,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.6715,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.293,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.8319,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.5112,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.2484,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.7684,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.8148,
+      "correct": true,
+      "true_department": "Public Health",
+      "predicted_department": "Public Health"
+    },
+    {
+      "max_prob": 0.7564,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.4686,
+      "correct": false,
+      "true_department": "Drainage",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.484,
+      "correct": false,
+      "true_department": "Others",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.947,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3286,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9221,
+      "correct": true,
+      "true_department": "Sanitation",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.7065,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9179,
+      "correct": true,
+      "true_department": "Sanitation",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.4501,
+      "correct": false,
+      "true_department": "Drainage",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3049,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.2438,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.3611,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.3974,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.7458,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.3508,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.7649,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9803,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.2718,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8068,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.8902,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.458,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9199,
+      "correct": true,
+      "true_department": "Sanitation",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.7289,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.8347,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.7764,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.2631,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4472,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.3035,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.8033,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.7183,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9469,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9582,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9795,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.8299,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4949,
+      "correct": false,
+      "true_department": "Others",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.2586,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.4829,
+      "correct": false,
+      "true_department": "Drainage",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.824,
+      "correct": true,
+      "true_department": "Public Health",
+      "predicted_department": "Public Health"
+    },
+    {
+      "max_prob": 0.4522,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.457,
+      "correct": false,
+      "true_department": "Drainage",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9802,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.8183,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.5102,
+      "correct": true,
+      "true_department": "Others",
+      "predicted_department": "Others"
+    },
+    {
+      "max_prob": 0.7345,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.2604,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.9307,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9578,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9487,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8936,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.2657,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4666,
+      "correct": false,
+      "true_department": "Drainage",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9577,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.7709,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.5029,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.4684,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.483,
+      "correct": false,
+      "true_department": "Others",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.303,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3172,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.361,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.4765,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.3493,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9182,
+      "correct": true,
+      "true_department": "Sanitation",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.3527,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.5099,
+      "correct": true,
+      "true_department": "Others",
+      "predicted_department": "Others"
+    },
+    {
+      "max_prob": 0.9611,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.3068,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8083,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.8024,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.3651,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.3096,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.9798,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.7361,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.8032,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.8251,
+      "correct": true,
+      "true_department": "Public Health",
+      "predicted_department": "Public Health"
+    },
+    {
+      "max_prob": 0.3654,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.8504,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.358,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.9302,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.8044,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.3166,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.806,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.3018,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.2598,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.8274,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.308,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.2486,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.5188,
+      "correct": true,
+      "true_department": "Others",
+      "predicted_department": "Others"
+    },
+    {
+      "max_prob": 0.9608,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.5138,
+      "correct": false,
+      "true_department": "Others",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8248,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9468,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.2502,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.9598,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.5049,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.8571,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.4791,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3315,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.6796,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.7386,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.3192,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.5162,
+      "correct": false,
+      "true_department": "Others",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4665,
+      "correct": true,
+      "true_department": "Others",
+      "predicted_department": "Others"
+    },
+    {
+      "max_prob": 0.5135,
+      "correct": false,
+      "true_department": "Others",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.2796,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8188,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8203,
+      "correct": true,
+      "true_department": "Public Health",
+      "predicted_department": "Public Health"
+    },
+    {
+      "max_prob": 0.7377,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.2537,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.8491,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.2436,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.8105,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4556,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9582,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.8249,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9545,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.385,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.8137,
+      "correct": true,
+      "true_department": "Public Health",
+      "predicted_department": "Public Health"
+    },
+    {
+      "max_prob": 0.9577,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9539,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9478,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8942,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4747,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.93,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9531,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.7443,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.729,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.8137,
+      "correct": true,
+      "true_department": "Public Health",
+      "predicted_department": "Public Health"
+    },
+    {
+      "max_prob": 0.2477,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.8027,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.7949,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9584,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.4738,
+      "correct": false,
+      "true_department": "Drainage",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8244,
+      "correct": true,
+      "true_department": "Public Health",
+      "predicted_department": "Public Health"
+    },
+    {
+      "max_prob": 0.7633,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9796,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.3733,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.5018,
+      "correct": false,
+      "true_department": "Others",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.849,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.4842,
+      "correct": false,
+      "true_department": "Drainage",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.5275,
+      "correct": false,
+      "true_department": "Others",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.498,
+      "correct": false,
+      "true_department": "Others",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9588,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.4349,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9585,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9796,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.316,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.3077,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.2476,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.9564,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.3942,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.2754,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4504,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.445,
+      "correct": false,
+      "true_department": "Drainage",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3484,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.8952,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4673,
+      "correct": false,
+      "true_department": "Drainage",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3208,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.3207,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.9401,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3273,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.3994,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.4598,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4681,
+      "correct": false,
+      "true_department": "Others",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9597,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.8247,
+      "correct": true,
+      "true_department": "Public Health",
+      "predicted_department": "Public Health"
+    },
+    {
+      "max_prob": 0.8097,
+      "correct": true,
+      "true_department": "Public Health",
+      "predicted_department": "Public Health"
+    },
+    {
+      "max_prob": 0.3111,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.7039,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9582,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.917,
+      "correct": true,
+      "true_department": "Sanitation",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.9795,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.4726,
+      "correct": true,
+      "true_department": "Others",
+      "predicted_department": "Others"
+    },
+    {
+      "max_prob": 0.4949,
+      "correct": false,
+      "true_department": "Others",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4947,
+      "correct": true,
+      "true_department": "Others",
+      "predicted_department": "Others"
+    },
+    {
+      "max_prob": 0.4502,
+      "correct": true,
+      "true_department": "Others",
+      "predicted_department": "Others"
+    },
+    {
+      "max_prob": 0.5054,
+      "correct": false,
+      "true_department": "Others",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.5086,
+      "correct": true,
+      "true_department": "Others",
+      "predicted_department": "Others"
+    },
+    {
+      "max_prob": 0.8161,
+      "correct": true,
+      "true_department": "Public Health",
+      "predicted_department": "Public Health"
+    },
+    {
+      "max_prob": 0.8311,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.3238,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.9297,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.4763,
+      "correct": false,
+      "true_department": "Drainage",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.4814,
+      "correct": true,
+      "true_department": "Others",
+      "predicted_department": "Others"
+    },
+    {
+      "max_prob": 0.7304,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9553,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.9803,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.8128,
+      "correct": true,
+      "true_department": "Public Health",
+      "predicted_department": "Public Health"
+    },
+    {
+      "max_prob": 0.4942,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.7685,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.889,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.2666,
+      "correct": false,
+      "true_department": "Sanitation",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.8054,
+      "correct": true,
+      "true_department": "Drainage",
+      "predicted_department": "Drainage"
+    },
+    {
+      "max_prob": 0.8243,
+      "correct": true,
+      "true_department": "Roads",
+      "predicted_department": "Roads"
+    },
+    {
+      "max_prob": 0.9795,
+      "correct": true,
+      "true_department": "Electricity",
+      "predicted_department": "Electricity"
+    },
+    {
+      "max_prob": 0.9545,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    },
+    {
+      "max_prob": 0.3632,
+      "correct": false,
+      "true_department": "Public Health",
+      "predicted_department": "Sanitation"
+    },
+    {
+      "max_prob": 0.7638,
+      "correct": true,
+      "true_department": "Water Supply",
+      "predicted_department": "Water Supply"
+    }
+  ]
+}
